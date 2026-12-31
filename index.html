@@ -12,59 +12,127 @@
 <body>
 <!-- HAPPY NEW YEAR WELCOME PAGE START -->
 
-<style>
-#welcomePage {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: radial-gradient(circle, #25365b, #050914);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
-  font-family: Arial, sans-serif;
-}
+<script>
+(function () {
+  const canvas = document.getElementById("newYearFireworks");
+  if (!canvas) return;
 
-#welcomePage h1 {
-  color: gold;
-  font-size: 34px;
-}
+  const ctx = canvas.getContext("2d");
+  let W, H, rockets = [], sparks = [];
 
-#welcomePage h2 {
-  font-size: 55px;
-  color: white;
-}
+  function resize() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = W * d;
+    canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
 
-#welcomePage h3 {
-  color: gold;
-  font-size: 27px;
-}
+  resize();
+  window.addEventListener("resize", resize);
 
-#welcomePage button {
-  background: gold;
-  color: black;
-  border: none;
-  padding: 16px 30px;
-  border-radius: 30px;
-  font-size: 18px;
-  font-weight: bold;
-  margin-top: 25px;
-}
-</style>
+  // एक-एक करके रॉकेट
+  function launch() {
+    rockets.push({
+      x: W * (0.15 + Math.random() * 0.7),
+      y: H,
+      target: H * (0.2 + Math.random() * 0.35),
+      speed: 3.5,
+      hue: [42, 48, 190, 290][Math.floor(Math.random() * 4)]
+    });
+  }
 
-<div id="welcomePage">
-  <h1>🎉 HAPPY NEW YEAR 🎉</h1>
-  <h2>2027</h2>
-  <h3>NISHANT MITIAN</h3>
-  <p>WELCOME TO MY WEBSITE</p>
+  // बड़ा लेकिन सीमित सितारा धमाका
+  function explode(x, y, hue) {
+    for (let i = 0; i < 38; i++) {
+      const angle = Math.PI * 2 * i / 38;
+      const speed = 2 + Math.random() * 3;
 
-  <button onclick="document.getElementById('welcomePage').remove()">
-    OPEN WEBSITE →
-  </button>
-</div>
+      sparks.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 85,
+        hue,
+        size: 2 + Math.random() * 2
+      });
+    }
+  }
+
+  function star(x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5 - Math.PI / 2;
+      const radius = i % 2 === 0 ? r : r * .4;
+      const px = x + Math.cos(a) * radius;
+      const py = y + Math.sin(a) * radius;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function animate() {
+    if (!document.getElementById("welcomePage")) return;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // रॉकेट
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const r = rockets[i];
+      r.y -= r.speed;
+
+      ctx.fillStyle = "#fff";
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "gold";
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (r.y <= r.target) {
+        explode(r.x, r.y, r.hue);
+        rockets.splice(i, 1);
+      }
+    }
+
+    // चमकते सितारे और बूंदें
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += .035;
+      p.vx *= .985;
+      p.life--;
+
+      ctx.globalAlpha = p.life / 85;
+      ctx.fillStyle = `hsl(${p.hue},100%,65%)`;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = "gold";
+
+      star(p.x, p.y, p.size);
+
+      if (p.life <= 0) sparks.splice(i, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+  }
+
+  // शुरुआत में एक पटाखा
+  launch();
+
+  // हर 2.8 सेकंड में अगला पटाखा
+  setInterval(launch, 2800);
+
+  animate();
+})();
+</script>
+
 
 <!-- HAPPY NEW YEAR WELCOME PAGE END -->
     <!-- Navigation -->
