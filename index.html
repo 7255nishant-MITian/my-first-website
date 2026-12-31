@@ -12,6 +12,96 @@
 <body>
 <!-- HAPPY NEW YEAR WELCOME PAGE START -->
 
+<style>
+#welcomePage {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: radial-gradient(circle, #25255a, #050510);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+#newYearFireworks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+.newyear-title {
+  font-size: clamp(32px, 8vw, 55px);
+  color: gold;
+  font-weight: bold;
+  text-shadow: 0 0 20px orange;
+}
+
+.my-name {
+  font-size: 34px;
+  color: white;
+  margin: 25px 0;
+  text-shadow: 0 0 15px cyan;
+}
+
+.hindi-wish {
+  font-size: 21px;
+  line-height: 1.7;
+  color: #ffe9a6;
+}
+
+.welcome-text {
+  font-size: 25px;
+  color: cyan;
+  margin: 25px 0;
+}
+
+.open-button {
+  background: linear-gradient(45deg, orange, red);
+  color: white;
+  border: 2px solid gold;
+  border-radius: 35px;
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+
+<div id="welcomePage">
+  <canvas id="newYearFireworks"></canvas>
+
+  <div class="welcome-content">
+    <div class="newyear-title">
+      🎆 HAPPY NEW YEAR 2027 🎆
+    </div>
+
+    <div class="my-name">NISHANT MITIAN</div>
+
+    <div class="hindi-wish">
+      आप सभी को नए साल की<br>
+      हार्दिक शुभकामनाएं। 🎉
+    </div>
+
+    <div class="welcome-text">
+      ✨ WELCOME TO MY WEBSITE ✨
+    </div>
+
+    <button class="open-button"
+      onclick="document.getElementById('welcomePage').remove()">
+      OPEN WEBSITE
+    </button>
+  </div>
+</div>
+
 <script>
 (function () {
   const canvas = document.getElementById("newYearFireworks");
