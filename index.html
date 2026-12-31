@@ -10,7 +10,63 @@
 </head>
 
 <body>
+<!-- HAPPY NEW YEAR WELCOME PAGE START -->
 
+<style>
+#welcomePage {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle, #25365b, #050914);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+#welcomePage h1 {
+  color: gold;
+  font-size: 34px;
+}
+
+#welcomePage h2 {
+  font-size: 55px;
+  color: white;
+}
+
+#welcomePage h3 {
+  color: gold;
+  font-size: 27px;
+}
+
+#welcomePage button {
+  background: gold;
+  color: black;
+  border: none;
+  padding: 16px 30px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 25px;
+}
+</style>
+
+<div id="welcomePage">
+  <h1>🎉 HAPPY NEW YEAR 🎉</h1>
+  <h2>2027</h2>
+  <h3>NISHANT MITIAN</h3>
+  <p>WELCOME TO MY WEBSITE</p>
+
+  <button onclick="document.getElementById('welcomePage').remove()">
+    OPEN WEBSITE →
+  </button>
+</div>
+
+<!-- HAPPY NEW YEAR WELCOME PAGE END -->
     <!-- Navigation -->
     <header>
         <nav class="navbar">
